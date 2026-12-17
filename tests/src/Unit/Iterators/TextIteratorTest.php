@@ -38,7 +38,6 @@ final class TextIteratorTest extends TestCase
 	{
 		$file = new SplFileObject(filepath());
 		$file->setFlags(SplFileObject::READ_CSV);
-		$file->setCsvControl(';', '"', '');
 		$textIterator = new TextIterator($file);
 
 		Assert::exception(static fn () => toString($textIterator), LogicException::class);
